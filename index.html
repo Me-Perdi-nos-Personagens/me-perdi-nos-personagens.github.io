@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Me Perdi nos Personagens</title>
+  <title>Me Perdi nos Personagens — Página Oficial do Livro</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -162,7 +162,7 @@
       width: 100%;
     }
 
-    /* Secções gerais */
+    /* Seções gerais */
     section {
       padding: 40px 0;
       border-bottom: 1px solid var(--border);
@@ -182,7 +182,7 @@
       margin-bottom: 24px;
     }
 
-    /* Folheie algumas páginas */
+    /* Veja o início do livro */
     .folhear-card {
       background: var(--bg-beige);
       border: 1px solid var(--border);
@@ -195,30 +195,31 @@
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 24px 20px;
-      min-height: 250px;
+      min-height: 240px;
       box-shadow: 0 6px 18px rgba(62, 47, 38, 0.05);
     }
 
     .folha-rotulo {
-      font-size: 0.72rem;
+      font-size: 0.75rem;
       text-transform: uppercase;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.1em;
       color: var(--gold);
       font-weight: 700;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .folha-titulo {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.5rem;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 1.15rem;
       color: var(--coffee);
       margin-bottom: 12px;
     }
 
     .folha-corpo {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.18rem;
-      line-height: 1.65;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.98rem;
+      line-height: 1.7;
       color: var(--coffee);
       white-space: pre-line;
     }
@@ -232,12 +233,14 @@
     }
 
     .folhear-contador {
+      font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 0.88rem;
       font-weight: 600;
       color: var(--coffee-soft);
     }
 
     .btn-nav {
+      font-family: 'Plus Jakarta Sans', sans-serif;
       background: var(--surface);
       color: var(--coffee);
       border: 1px solid var(--border);
@@ -277,10 +280,10 @@
     }
 
     .frete-incluso {
-      font-size: 0.92rem;
+      font-size: 0.94rem;
       font-weight: 600;
       color: var(--slate-blue);
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
     .lista-beneficios {
@@ -465,7 +468,7 @@
 
   <header class="hero">
     <div class="container">
-      <span class="tag-livro">Me Perdi nos Personagens • Página Oficial do Livro</span>
+      <span class="tag-livro">Página oficial do livro</span>
       <h1>Me Perdi nos Personagens</h1>
       <p class="subtitulo">O relato de uma mulher que tentou caber em versões que não eram suas.</p>
 
@@ -476,24 +479,24 @@
       <div class="sinopse-texto">
         <p class="destaque-contracapa">“Ter um mapa, muda tudo.”</p>
         <p>
-          Uma história íntima sobre identidade, pertencimento, memórias, silêncios e o esforço silencioso de tentar corresponder ao que esperavam de você.
+          Uma autobiografia em forma de romance reflexivo sobre escolhas, identidade, pertencimento e silêncios — atravessada pela descoberta do TEA na fase adulta, em uma jornada humana universal.
         </p>
         <p>
-          Neste livro, você acompanha uma travessia por papéis que não eram seus — até aprender a voltar para si, reconhecer a própria história e existir sem máscaras.
+          Neste livro, você acompanha o esforço silencioso de tentar corresponder ao que esperavam de você e a travessia por papéis que não eram seus — até aprender a voltar para si, reconhecer a própria história e existir sem máscaras.
         </p>
       </div>
 
       <div class="btn-grupo">
         <a class="btn btn-primario" href="#comprar">Garantir o meu exemplar</a>
-        <a class="btn btn-secundario" href="#folhear">Folheie algumas páginas</a>
+        <a class="btn btn-secundario" href="#folhear">Veja o início do livro</a>
       </div>
     </div>
   </header>
 
   <section id="folhear">
     <div class="container">
-      <h2 class="sec-titulo">Folheie algumas páginas</h2>
-      <p class="sec-sub">Veja a dedicatória, o sumário e um trecho de abertura de <em>Me Perdi nos Personagens</em>.</p>
+      <h2 class="sec-titulo">Veja o início do livro</h2>
+      <p class="sec-sub">Dedicatória, capítulos e uma pequena introdução para você sentir o tom da leitura.</p>
 
       <div class="folhear-card">
         <div class="folha-pagina">
@@ -506,7 +509,7 @@ Para quem vive, sente, cai e recomeça, mesmo quando ninguém percebe o esforço
         <div class="folhear-controles">
           <button class="btn-nav" id="btnAnterior" onclick="mudarPagina(-1)" disabled>← Anterior</button>
           <span class="folhear-contador" id="folhaContador">1 de 4</span>
-          <button class="btn-nav" id="btnProximo" onclick="mudarPagina(1)">Próxima →</button>
+          <button class="btn-nav" id="btnProximo" onclick="mudarPagina(1)">Próximo →</button>
         </div>
 
         <div style="margin-top: 16px;">
@@ -519,22 +522,22 @@ Para quem vive, sente, cai e recomeça, mesmo quando ninguém percebe o esforço
   <section id="comprar">
     <div class="container">
       <h2 class="sec-titulo">Garanta o seu exemplar</h2>
-      <p class="sec-sub">Compre direto com frete incluso para todo o Brasil, na UICLAP ou e-book na Amazon.</p>
+      <p class="sec-sub">Escolha entre pedir direto comigo, pela UICLAP ou em e-book na Amazon.</p>
 
       <div class="compra-grid">
         <div class="box-direto">
           <span class="tag-livro" style="margin-bottom: 4px;">Exemplar Físico • Com dedicatória</span>
           <h3 class="serif" style="font-size: 1.65rem;">Me Perdi nos Personagens</h3>
           <div class="preco-destaque">R$ 45,00</div>
-          <div class="frete-incluso">Frete já incluso para todo o Brasil (sem cálculo adicional)</div>
+          <div class="frete-incluso">Frete já incluso para todo o Brasil</div>
           <ul class="lista-beneficios">
-            <li>• Valor fechado de R$ 45,00 com envio já incluso para todo o Brasil</li>
-            <li>• Dedicatória personalizada escrita no exemplar</li>
+            <li>• Dedicatória personalizada escrita à mão no exemplar</li>
+            <li>• Envio pelos Correios para qualquer cidade do Brasil</li>
             <li>• Pagamento por <strong>Pix</strong> ou <strong>Link de Cartão</strong></li>
           </ul>
           <a
             class="btn btn-whatsapp"
-            href="https://wa.me/5573988146128?text=Ol%C3%A1!%20Quero%20garantir%20meu%20exemplar%20de%20Me%20Perdi%20nos%20Personagens%20(R%24%2045%2C00%20com%20frete%20incluso)%20com%20dedicat%C3%B3ria."
+            href="https://wa.me/5573988146128?text=Oi%20Lia!%20Quero%20muito%20garantir%20meu%20exemplar%20de%20Me%20Perdi%20nos%20Personagens%20com%20dedicat%C3%B3ria%2C%20como%20fa%C3%A7o%3F"
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -561,11 +564,11 @@ Para quem vive, sente, cai e recomeça, mesmo quando ninguém percebe o esforço
           <div class="card-plataforma">
             <div>
               <h3>E-book — Amazon</h3>
-              <p>Leia no Kindle ou no aplicativo Amazon no telemóvel, tablet ou computador.</p>
+              <p>Leia no Kindle ou no aplicativo Amazon no celular, tablet ou computador.</p>
             </div>
             <a
               class="btn btn-secundario"
-              href="https://www.amazon.com.br/author/lianoa"
+              href="https://www.amazon.com.br/dp/B0GKZDN57T"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -640,23 +643,23 @@ Para quem vive, sente, cai e recomeça, mesmo quando ninguém percebe o esforço
       <h2 class="sec-titulo">Perguntas frequentes</h2>
       <div class="faq-lista">
         <details class="faq-item">
-          <summary>Como funciona o valor de R$ 45,00 com frete incluso?</summary>
+          <summary>Como funciona o pedido direto comigo?</summary>
           <p>
-            O valor de R$ 45,00 já inclui o frete para todo o Brasil — você não paga valor de frete separado nem passa por cálculo extra de envio. Basta clicar em <strong>Fale comigo no WhatsApp</strong>, informar o nome para a dedicatória e o endereço de entrega.
+            É só tocar em <strong>Fale comigo no WhatsApp</strong> e me contar para quem vai a dedicatória e o endereço de entrega. O valor total é R$ 45,00, sem cobrança adicional de frete para qualquer lugar do Brasil.
           </p>
         </details>
 
         <details class="faq-item">
-          <summary>Posso pagar no cartão mesmo comprando direto?</summary>
+          <summary>Posso pagar no cartão mesmo pedindo direto?</summary>
           <p>
-            Sim! Aceitamos Pix e também enviamos um link seguro de pagamento por cartão direto na conversa do WhatsApp.
+            Sim! Aceitamos Pix e também enviamos um link seguro de pagamento por cartão direto na nossa conversa.
           </p>
         </details>
 
         <details class="faq-item">
-          <summary>Qual a diferença entre comprar direto, na UICLAP ou na Amazon?</summary>
+          <summary>Qual a diferença entre pedir direto, na UICLAP ou na Amazon?</summary>
           <p>
-            Comprando direto pelo WhatsApp, o exemplar físico custa R$ 45,00 com frete já incluso para todo o Brasil e dedicatória. Pela UICLAP, você compra o livro físico pela plataforma; pela Amazon, você garante o e-book para leitura digital.
+            Pedindo direto pelo WhatsApp, você recebe o exemplar físico com dedicatória por R$ 45,00 (frete incluso). Pela UICLAP, você compra o livro físico pela plataforma; pela Amazon, você garante o e-book para leitura digital.
           </p>
         </details>
       </div>
@@ -668,7 +671,7 @@ Para quem vive, sente, cai e recomeça, mesmo quando ninguém percebe o esforço
       <p><strong>Me Perdi nos Personagens</strong></p>
       <p style="margin-top: 6px;">
         Instagram: <a href="https://instagram.com/lianoaescreve" target="_blank" rel="noopener noreferrer">@lianoaescreve</a>
-        • E-mail: <a href="mailto:Lianoaescreve@gmail.com">Lianoaescreve@gmail.com</a>
+        • E-mail: <a href="mailto:lianoaescreve@gmail.com">lianoaescreve@gmail.com</a>
       </p>
     </div>
   </footer>
@@ -681,17 +684,17 @@ Para quem vive, sente, cai e recomeça, mesmo quando ninguém percebe o esforço
         corpo: "Para todos que carregam o mundo dentro de si.\nPara quem vive, sente, cai e recomeça, mesmo quando ninguém percebe o esforço invisível."
       },
       {
-        rotulo: "Sumário — Parte 1 e Prólogo",
+        rotulo: "Temas e capítulos • Parte 1 e Prólogo",
         titulo: "O silêncio que molda",
-        corpo: "Prólogo — pág. 1\n\nParte 1 — pág. 8\n• O silêncio que molda (pág. 8)\n• Aquele primeiro silêncio (pág. 9)\n• O chamado do passado (pág. 16)\n• O espaço seguro (pág. 20)"
+        corpo: "Prólogo\n\nParte 1\n• O silêncio que molda\n• Aquele primeiro silêncio\n• O chamado do passado\n• O espaço seguro"
       },
       {
-        rotulo: "Sumário — Parte 2 e Parte 3",
+        rotulo: "Temas e capítulos • Parte 2 e Parte 3",
         titulo: "Memória, casa e a virada",
-        corpo: "Parte 2 — pág. 25\n• Memória e casa (pág. 25)\n• As peças que começam a se encaixar (pág. 26)\n• Quando o silêncio começa a falar (pág. 31)\n• As coisas que a casa guarda (pág. 34)\n• Quando o passado resolve chegar (pág. 37)\n• O reencontro com a própria história (pág. 40)\n\nParte 3 — pág. 42\n• A virada, O retorno que não foi planejado, A descoberta que mudou tudo e Aprender a existir sem máscaras."
+        corpo: "Parte 2\n• Memória e casa\n• As peças que começam a se encaixar\n• Quando o silêncio começa a falar\n• As coisas que a casa guarda\n• Quando o passado resolve chegar\n• O reencontro com a própria história\n\nParte 3\n• A virada\n• O retorno que não foi planejado\n• A descoberta que mudou tudo\n• Aprender a existir sem máscaras"
       },
       {
-        rotulo: "Trecho — Parte 1",
+        rotulo: "Introdução",
         titulo: "Aquele primeiro silêncio",
         corpo: "Ela chegou carregando um silêncio antigo — desses que não fazem barulho, mas pesam. Um silêncio que aprendeu cedo a proteger e tarde demais a questionar.\n\nUm silêncio que parecia maior do que o corpo que o carregava."
       }
