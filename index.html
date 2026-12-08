@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Me Perdi nos Personagens — Lia Noa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #F7F3EC;
+      --bg-beige: #EFE8DC;
+      --surface: #FFFFFF;
+      --coffee: #3E2F26;
+      --coffee-soft: #6B5648;
+      --slate-blue: #465868;
+      --gold: #B6924E;
+      --border: #E2D8C8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-cream);
+      color: var(--coffee);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      line-height: 1.18;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Topo / Hero */
+    header.hero {
+      padding: 44px 0 36px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tag-autora {
+      display: inline-block;
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--slate-blue);
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.3rem, 7vw, 3.3rem);
+      color: var(--coffee);
+      margin-bottom: 10px;
+    }
+
+    .subtitulo {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.25rem;
+      color: var(--coffee-soft);
+      max-width: 520px;
+      margin: 0 auto 26px;
+    }
+
+    .capa-box {
+      max-width: 300px;
+      margin: 0 auto 28px;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 18px 36px rgba(62, 47, 38, 0.12);
+      border: 1px solid var(--border);
+      background: var(--bg-beige);
+    }
+
+    .capa-box img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .sinopse-texto {
+      text-align: left;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--gold);
+      border-radius: 12px;
+      padding: 22px;
+      margin-bottom: 24px;
+      font-size: 0.98rem;
+      color: var(--coffee);
+    }
+
+    .sinopse-texto p + p {
+      margin-top: 12px;
+    }
+
+    .destaque-contracapa {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.2rem;
+      color: var(--slate-blue);
+      font-weight: 600;
+    }
+
+    .btn-grupo {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      padding: 15px 22px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.96rem;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.99);
+    }
+
+    .btn-primario {
+      background-color: var(--coffee);
+      color: #FAF7F2;
+    }
+
+    .btn-secundario {
+      background-color: var(--bg-beige);
+      color: var(--coffee);
+      border: 1px solid var(--border);
+    }
+
+    .btn-whatsapp {
+      background-color: #2B5B45;
+      color: #FFFFFF;
+      width: 100%;
+    }
+
+    /* Secções gerais */
+    section {
+      padding: 40px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sec-titulo {
+      font-size: clamp(1.7rem, 5vw, 2.2rem);
+      color: var(--coffee);
+      text-align: center;
+      margin-bottom: 8px;
+    }
+
+    .sec-sub {
+      text-align: center;
+      font-size: 0.92rem;
+      color: var(--coffee-soft);
+      margin-bottom: 24px;
+    }
+
+    /* Folheie algumas páginas */
+    .folhear-card {
+      background: var(--bg-beige);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px 20px;
+    }
+
+    .folha-pagina {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 24px 20px;
+      min-height: 250px;
+      box-shadow: 0 6px 18px rgba(62, 47, 38, 0.05);
+    }
+
+    .folha-rotulo {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .folha-titulo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      color: var(--coffee);
+      margin-bottom: 12px;
+    }
+
+    .folha-corpo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.18rem;
+      line-height: 1.65;
+      color: var(--coffee);
+      white-space: pre-line;
+    }
+
+    .folhear-controles {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .folhear-contador {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--coffee-soft);
+    }
+
+    .btn-nav {
+      background: var(--surface);
+      color: var(--coffee);
+      border: 1px solid var(--border);
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .btn-nav:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    /* Compra */
+    .compra-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .box-direto {
+      background: var(--surface);
+      border: 1.5px solid var(--gold);
+      border-radius: 14px;
+      padding: 24px 20px;
+      box-shadow: 0 10px 24px rgba(62, 47, 38, 0.06);
+    }
+
+    .preco-destaque {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--coffee);
+      margin: 8px 0 10px;
+    }
+
+    .lista-beneficios {
+      list-style: none;
+      margin-bottom: 18px;
+      font-size: 0.93rem;
+      color: var(--coffee-soft);
+    }
+
+    .lista-beneficios li {
+      padding: 5px 0;
+    }
+
+    .box-plataformas {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 560px) {
+      .box-plataformas {
+        grid-template-columns: 1fr 1fr;
+      }
+      .btn-grupo {
+        flex-direction: row;
+        justify-content: center;
+      }
+      .btn-grupo .btn {
+        flex: 1;
+      }
+    }
+
+    .card-plataforma {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .card-plataforma h3 {
+      font-size: 1.35rem;
+      color: var(--coffee);
+      margin-bottom: 4px;
+    }
+
+    .card-plataforma p {
+      font-size: 0.88rem;
+      color: var(--coffee-soft);
+    }
+
+    /* Depoimentos */
+    .citacao-ancora {
+      background: var(--bg-beige);
+      border-left: 3px solid var(--slate-blue);
+      border-radius: 10px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+
+    .citacao-ancora p {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.45rem;
+      color: var(--coffee);
+      margin-bottom: 6px;
+    }
+
+    .citacao-ancora span {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--slate-blue);
+    }
+
+    .depoimentos-lista {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .depo-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+    }
+
+    .depo-texto {
+      font-size: 0.94rem;
+      color: var(--coffee);
+      margin-bottom: 10px;
+    }
+
+    .depo-autor {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--slate-blue);
+    }
+
+    /* Sobre a autora */
+    .autora-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      text-align: center;
+    }
+
+    .autora-foto {
+      width: 132px;
+      height: 132px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--gold);
+      margin: 0 auto 14px;
+      display: block;
+      background: var(--bg-beige);
+    }
+
+    .autora-box h3 {
+      font-size: 1.6rem;
+      margin-bottom: 8px;
+    }
+
+    .autora-box p {
+      font-size: 0.93rem;
+      color: var(--coffee-soft);
+      text-align: left;
+    }
+
+    .autora-box p + p {
+      margin-top: 10px;
+    }
+
+    /* FAQ */
+    .faq-lista {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    details.faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 18px;
+    }
+
+    details.faq-item summary {
+      font-weight: 600;
+      font-size: 0.94rem;
+      color: var(--coffee);
+      cursor: pointer;
+      list-style: none;
+    }
+
+    details.faq-item p {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      color: var(--coffee-soft);
+    }
+
+    footer {
+      text-align: center;
+      padding: 32px 20px 44px;
+      font-size: 0.85rem;
+      color: var(--coffee-soft);
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="container">
+      <span class="tag-autora">Lia Noa • Literatura Contemporânea</span>
+      <h1>Me Perdi nos Personagens</h1>
+      <p class="subtitulo">O relato de uma mulher que tentou caber em versões que não eram suas.</p>
+
+      <div class="capa-box">
+        <img src="capa_lia_noa_2000px.jpg" alt="Capa do livro Me Perdi nos Personagens, de Lia Noa" />
+      </div>
+
+      <div class="sinopse-texto">
+        <p class="destaque-contracapa">“Ter um mapa, muda tudo.”</p>
+        <p>
+          Uma história íntima sobre identidade, pertencimento, memórias, silêncios e o esforço silencioso de tentar corresponder ao que esperavam de você.
+        </p>
+        <p>
+          Neste livro, Lia Noa partilha a sua travessia por papéis que não eram seus — até aprender a voltar para si, reconhecer a própria história e existir sem máscaras.
+        </p>
+      </div>
+
+      <div class="btn-grupo">
+        <a class="btn btn-primario" href="#comprar">Garantir o meu exemplar</a>
+        <a class="btn btn-secundario" href="#folhear">Folheie algumas páginas</a>
+      </div>
+    </div>
+  </header>
+
+  <section id="folhear">
+    <div class="container">
+      <h2 class="sec-titulo">Folheie algumas páginas</h2>
+      <p class="sec-sub">Veja a dedicatória, o sumário e um trecho de abertura antes de ler completo.</p>
+
+      <div class="folhear-card">
+        <div class="folha-pagina">
+          <div class="folha-rotulo" id="folhaRotulo">Dedicatória</div>
+          <h3 class="folha-titulo" id="folhaTitulo">Para quem carrega o mundo dentro de si</h3>
+          <div class="folha-corpo" id="folhaCorpo">Para todos que carregam o mundo dentro de si.
+Para quem vive, sente, cai e recomeça, mesmo quando ninguém percebe o esforço invisível.</div>
+        </div>
+
+        <div class="folhear-controles">
+          <button class="btn-nav" id="btnAnterior" onclick="mudarPagina(-1)" disabled>← Anterior</button>
+          <span class="folhear-contador" id="folhaContador">1 de 4</span>
+          <button class="btn-nav" id="btnProximo" onclick="mudarPagina(1)">Próxima →</button>
+        </div>
+
+        <div style="margin-top: 16px;">
+          <a class="btn btn-primario" style="width: 100%;" href="#comprar">Quero ler o livro todo</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="comprar">
+    <div class="container">
+      <h2 class="sec-titulo">Escolha como ler</h2>
+      <p class="sec-sub">Exemplar autografado direto com a autora, edição física na UICLAP ou e-book na Amazon.</p>
+
+      <div class="compra-grid">
+        <div class="box-direto">
+          <span class="tag-autora" style="margin-bottom: 4px;">Direto com a autora • Com dedicatória</span>
+          <h3 class="serif" style="font-size: 1.65rem;">Exemplar Físico Autografado</h3>
+          <div class="preco-destaque">R$ 45,00</div>
+          <ul class="lista-beneficios">
+            <li>• Dedicatória personalizada escrita pela autora</li>
+            <li>• Entrega para todo o Brasil (combinada direto no WhatsApp)</li>
+            <li>• Pagamento por <strong>Pix</strong> ou <strong>Link de Cartão</strong></li>
+          </ul>
+          <a
+            class="btn btn-whatsapp"
+            href="https://wa.me/5573988146128?text=Ol%C3%A1%2C%20Lia!%20Quero%20garantir%20meu%20exemplar%20de%20Me%20Perdi%20nos%20Personagens%20(R%24%2045%2C00)%20com%20dedicat%C3%B3ria."
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Falar no WhatsApp (73) 98814-6128
+          </a>
+        </div>
+
+        <div class="box-plataformas">
+          <div class="card-plataforma">
+            <div>
+              <h3>Livro Físico — UICLAP</h3>
+              <p>Compre pela plataforma com cálculo automático de envio e opções da loja da autora.</p>
+            </div>
+            <a
+              class="btn btn-secundario"
+              href="https://uiclap.bio/lianoaescreve"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Comprar na UICLAP
+            </a>
+          </div>
+
+          <div class="card-plataforma">
+            <div>
+              <h3>E-book — Amazon</h3>
+              <p>Leia no Kindle ou no aplicativo Amazon no telemóvel, tablet ou computador.</p>
+            </div>
+            <a
+              class="btn btn-secundario"
+              href="https://www.amazon.com.br/author/lianoa"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Ver na Amazon
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="depoimentos">
+    <div class="container">
+      <h2 class="sec-titulo">O que as leitoras dizem</h2>
+      <p class="sec-sub">Repercussões de quem já atravessou estas páginas.</p>
+
+      <div class="citacao-ancora">
+        <p>“Obrigada por escrever sobre nós.”</p>
+        <span>@jerimum.arteli</span>
+      </div>
+
+      <div class="depoimentos-lista">
+        <article class="depo-card">
+          <p class="depo-texto">
+            “Esse livro já pode ser considerado o meu favorito do ano só pelo tanto que ele conversou comigo. Sabe quando parece que a pessoa tá contando a sua história? Então... com raras exceções, ela contou a minha. Pauta de terapia real... Chorei, doeu, me senti perdida, me encontrei, olhei pra trás, olhei pra frente e talvez eu também encontre um caminho. O mundo precisa conhecer sua história!”
+          </p>
+          <div class="depo-autor">@vanmmatos</div>
+        </article>
+
+        <article class="depo-card">
+          <p class="depo-texto">
+            “A leitura nos convida a compreender melhor a psique humana, observando padrões de comportamento e diferentes formas de perceber e interpretar o mundo. Também nos ajuda a refletir sobre as experiências de pessoas no espectro autista, ampliando nosso olhar com mais empatia e compreensão.”
+          </p>
+          <div class="depo-autor">@nostreslendo</div>
+        </article>
+
+        <article class="depo-card">
+          <p class="depo-texto">
+            “É uma leitura integralmente ‘para dentro’, é uma imersão em si mesma. Achei a escrita de muita sensibilidade de Lia Noa, autora daqui da região.”
+          </p>
+          <div class="depo-autor">@tadycontb</div>
+        </article>
+
+        <article class="depo-card">
+          <p class="depo-texto">
+            “Que livro foi esse?????? Minha cabeça está explodindo!!! — 5/5 ⭐”
+          </p>
+          <div class="depo-autor">@karolfreita.s</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="autora">
+    <div class="container">
+      <h2 class="sec-titulo">Sobre a autora</h2>
+      <div class="autora-box">
+        <img class="autora-foto" src="IMG-20261208-WA0004.jpg" alt="Lia Noa sorrindo e segurando o livro Me Perdi nos Personagens" />
+        <h3>Lia Noa</h3>
+        <p>
+          Escritora independente, palestrante e agente cultural no Sul da Bahia. Escreve literatura contemporânea voltada para vivências internas, identidade, silêncios e reencontro consigo mesma.
+        </p>
+        <p>
+          Além de <em>Me Perdi nos Personagens</em>, é autora de <em>A Menina Que Conversava Com o Silêncio</em> e atua na movimentação cultural e literária da região.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" style="border-bottom: none;">
+    <div class="container">
+      <h2 class="sec-titulo">Perguntas frequentes</h2>
+      <div class="faq-lista">
+        <details class="faq-item">
+          <summary>Como funciona a compra direta por R$ 45,00 com dedicatória?</summary>
+          <p>
+            Você clica no botão do WhatsApp, informa o nome para a dedicatória e o endereço de entrega. Combinamos o envio para todo o Brasil (ou entrega/retirada quando disponível na região) e você recebe os dados de pagamento.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Posso pagar no cartão mesmo comprando direto com você?</summary>
+          <p>
+            Sim! Aceitamos Pix e também enviamos um link seguro de pagamento por cartão direto na sua conversa do WhatsApp, sem precisar de maquininha física.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Qual a diferença entre comprar direto, na UICLAP ou na Amazon?</summary>
+          <p>
+            Comprando direto pelo WhatsApp, você garante o exemplar físico com dedicatória da autora por R$ 45,00 (combinando o envio). Pela UICLAP, você compra o livro físico com cálculo automático da plataforma; pela Amazon, você garante o e-book para leitura digital.
+          </p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p><strong>Me Perdi nos Personagens</strong> — Lia Noa</p>
+      <p style="margin-top: 4px;">@lianoaescreve • WhatsApp (73) 98814-6128</p>
+    </div>
+  </footer>
+
+  <script>
+    const paginas = [
+      {
+        rotulo: "Dedicatória",
+        titulo: "Para quem carrega o mundo dentro de si",
+        corpo: "Para todos que carregam o mundo dentro de si.\nPara quem vive, sente, cai e recomeça, mesmo quando ninguém percebe o esforço invisível."
+      },
+      {
+        rotulo: "Sumário — Parte 1 e Prólogo",
+        titulo: "O silêncio que molda",
+        corpo: "Prólogo — pág. 1\n\nParte 1 — pág. 8\n• O silêncio que molda (pág. 8)\n• Aquele primeiro silêncio (pág. 9)\n• O chamado do passado (pág. 16)\n• O espaço seguro (pág. 20)"
+      },
+      {
+        rotulo: "Sumário — Parte 2 e Parte 3",
+        titulo: "Memória, casa e a virada",
+        corpo: "Parte 2 — pág. 25\n• Memória e casa (pág. 25)\n• As peças que começam a se encaixar (pág. 26)\n• Quando o silêncio começa a falar (pág. 31)\n• As coisas que a casa guarda (pág. 34)\n• Quando o passado resolve chegar (pág. 37)\n• O reencontro com a própria história (pág. 40)\n\nParte 3 — pág. 42\n• A virada, O retorno que não foi planejado, A descoberta que mudou tudo e Aprender a existir sem máscaras."
+      },
+      {
+        rotulo: "Trecho — Parte 1",
+        titulo: "Aquele primeiro silêncio",
+        corpo: "Ela chegou carregando um silêncio antigo — desses que não fazem barulho, mas pesam. Um silêncio que aprendeu cedo a proteger e tarde demais a questionar.\n\nUm silêncio que parecia maior do que o corpo que o carregava."
+      }
+    ];
+
+    let indiceAtual = 0;
+
+    function renderPagina() {
+      const p = paginas[indiceAtual];
+      document.getElementById("folhaRotulo").textContent = p.rotulo;
+      document.getElementById("folhaTitulo").textContent = p.titulo;
+      document.getElementById("folhaCorpo").textContent = p.corpo;
+      document.getElementById("folhaContador").textContent = `${indiceAtual + 1} de ${paginas.length}`;
+      document.getElementById("btnAnterior").disabled = indiceAtual === 0;
+      document.getElementById("btnProximo").disabled = indiceAtual === paginas.length - 1;
+    }
+
+    function mudarPagina(direcao) {
+      const novoIndice = indiceAtual + direcao;
+      if (novoIndice >= 0 && novoIndice < paginas.length) {
+        indiceAtual = novoIndice;
+        renderPagina();
+      }
+    }
+  </script>
+</body>
+</html>
