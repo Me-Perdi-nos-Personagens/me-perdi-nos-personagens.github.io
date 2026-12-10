@@ -271,19 +271,45 @@
       box-shadow: 0 10px 24px rgba(62, 47, 38, 0.06);
     }
 
+    .precos-opcoes {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin: 14px 0 16px;
+    }
+
+    .preco-card {
+      background: var(--bg-cream);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+
+    .preco-card.destaque-envio {
+      background: var(--bg-beige);
+      border-color: var(--gold);
+    }
+
+    .preco-etiqueta {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--slate-blue);
+    }
+
     .preco-destaque {
       font-family: 'Cormorant Garamond', serif;
       font-size: 2rem;
       font-weight: 700;
       color: var(--coffee);
-      margin: 8px 0 4px;
+      margin: 2px 0;
     }
 
     .frete-incluso {
-      font-size: 0.94rem;
+      font-size: 0.88rem;
       font-weight: 600;
-      color: var(--slate-blue);
-      margin-bottom: 14px;
+      color: var(--coffee-soft);
     }
 
     .lista-beneficios {
@@ -304,6 +330,9 @@
     }
 
     @media (min-width: 560px) {
+      .precos-opcoes {
+        grid-template-columns: 1fr 1fr;
+      }
       .box-plataformas {
         grid-template-columns: 1fr 1fr;
       }
@@ -528,11 +557,24 @@ Para quem vive, sente, cai e recomeça, mesmo quando ninguém percebe o esforço
         <div class="box-direto">
           <span class="tag-livro" style="margin-bottom: 4px;">Exemplar Físico • Com dedicatória</span>
           <h3 class="serif" style="font-size: 1.65rem;">Me Perdi nos Personagens</h3>
-          <div class="preco-destaque">R$ 45,00</div>
-          <div class="frete-incluso">Frete já incluso para todo o Brasil</div>
+
+          <div class="precos-opcoes">
+            <div class="preco-card">
+              <div class="preco-etiqueta">Itabuna • Feiras e presencial</div>
+              <div class="preco-destaque">R$ 39,90</div>
+              <div class="frete-incluso">Sem frete • entrega presencial ou nas feiras</div>
+            </div>
+
+            <div class="preco-card destaque-envio">
+              <div class="preco-etiqueta">Outras cidades • Correios</div>
+              <div class="preco-destaque">R$ 48,90</div>
+              <div class="frete-incluso">Frete já incluso para todo o Brasil</div>
+            </div>
+          </div>
+
           <ul class="lista-beneficios">
             <li>• Dedicatória personalizada escrita à mão no exemplar</li>
-            <li>• Envio pelos Correios para qualquer cidade do Brasil</li>
+            <li>• Retirada em feiras/entrega presencial em Itabuna ou envio pelos Correios</li>
             <li>• Pagamento por <strong>Pix</strong> ou <strong>Link de Cartão</strong></li>
           </ul>
           <a
@@ -600,6 +642,13 @@ Para quem vive, sente, cai e recomeça, mesmo quando ninguém percebe o esforço
 
         <article class="depo-card">
           <p class="depo-texto">
+            “Que livro maravilhoso, viu! A gente consegue sentir a emoção da personagem enquanto lê e é incrível a mudança de quando ela ainda não se conhecia pra quando ela passa a se entender. O momento que você passa a usar seu próprio nome em vez de só se referir como ‘a moça’ ou ‘a menina’ passa um peso de aceitação incrível. Eu me emocionei muito lendo e confesso que cheguei a derramar lágrimas em algumas partes (principalmente as que eu me identificava). Seu livro é maravilhoso e ajuda muito as pessoas a se entenderem também, amei muito ele!”
+          </p>
+          <div class="depo-autor">Mari</div>
+        </article>
+
+        <article class="depo-card">
+          <p class="depo-texto">
             “A leitura nos convida a compreender melhor a psique humana, observando padrões de comportamento e diferentes formas de perceber e interpretar o mundo. Também nos ajuda a refletir sobre as experiências de pessoas no espectro autista, ampliando nosso olhar com mais empatia e compreensão.”
           </p>
           <div class="depo-autor">@nostreslendo</div>
@@ -645,7 +694,7 @@ Para quem vive, sente, cai e recomeça, mesmo quando ninguém percebe o esforço
         <details class="faq-item">
           <summary>Como funciona o pedido direto comigo?</summary>
           <p>
-            É só tocar em <strong>Fale comigo no WhatsApp</strong> e me contar para quem vai a dedicatória e o endereço de entrega. O valor total é R$ 45,00, sem cobrança adicional de frete para qualquer lugar do Brasil.
+            É só tocar em <strong>Fale comigo no WhatsApp</strong> e me contar para quem vai a dedicatória e onde você está. Em Itabuna (feiras e entrega presencial), o exemplar sai por <strong>R$ 39,90</strong> sem frete. Para outras cidades do Brasil, o valor total com envio pelos Correios já incluso é <strong>R$ 48,90</strong>.
           </p>
         </details>
 
@@ -659,7 +708,7 @@ Para quem vive, sente, cai e recomeça, mesmo quando ninguém percebe o esforço
         <details class="faq-item">
           <summary>Qual a diferença entre pedir direto, na UICLAP ou na Amazon?</summary>
           <p>
-            Pedindo direto pelo WhatsApp, você recebe o exemplar físico com dedicatória por R$ 45,00 (frete incluso). Pela UICLAP, você compra o livro físico pela plataforma; pela Amazon, você garante o e-book para leitura digital.
+            Pedindo direto pelo WhatsApp, você recebe o exemplar físico com dedicatória por <strong>R$ 39,90</strong> em Itabuna (feiras e entrega presencial) ou <strong>R$ 48,90</strong> com envio incluso para todo o Brasil. Pela UICLAP, você compra o livro físico pela plataforma; pela Amazon, você garante o e-book para leitura digital.
           </p>
         </details>
       </div>
